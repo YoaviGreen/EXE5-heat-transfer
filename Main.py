@@ -20,11 +20,11 @@ class HeatTransfer(QWidget):
         self.slider_1.setGeometry(40, 60, 30, 260)
         self.slider_1.setRange(0, 200)
         self.slider_1.setValue(200)
+        self.slider_1.valueChanged.connect(self.left_temperature_changed)
 
         self.body_1 = QLabel('1', self)
         self.body_1.setGeometry(100, 60, 180, 260)
         self.body_1.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.body_1.setStyleSheet('background-color: #e74c3c; border: 2px solid #333; font-size: 40px;')
 
         self.temp_1_label = QLabel('T1:', self)
         self.temp_1_label.setGeometry(100, 335, 40, 30)
@@ -41,12 +41,12 @@ class HeatTransfer(QWidget):
         self.body_2 = QLabel('2', self)
         self.body_2.setGeometry(620, 60, 180, 260)
         self.body_2.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.body_2.setStyleSheet('background-color: #3498db; border: 2px solid #333; font-size: 40px;')
 
         self.slider_2 = QSlider(Qt.Orientation.Vertical, self)
         self.slider_2.setGeometry(830, 60, 30, 260)
         self.slider_2.setRange(0, 200)
         self.slider_2.setValue(0)
+        self.slider_2.valueChanged.connect(self.right_temperature_changed)
 
         self.temp_2_label = QLabel('T2:', self)
         self.temp_2_label.setGeometry(620, 335, 40, 30)
@@ -127,6 +127,23 @@ class HeatTransfer(QWidget):
         self.about_button = QPushButton('About', self)
         self.about_button.setGeometry(455, 240, 115, 40)
         self.about_button.clicked.connect(self.show_about_window)
+
+        self.left_temperature_changed()
+        self.right_temperature_changed()
+
+    def set_body_color(self, body, temperature):
+        red = int(temperature / 200 * 255)
+        body.setStyleSheet(f'background-color: rgb({red}, 0, 0); color: white; border: 2px solid #333; font-size: 40px;')
+
+    def left_temperature_changed(self):
+        temperature = self.slider_1.value()
+        self.temp_1_output.setValue(temperature)
+        self.set_body_color(self.body_1, temperature)
+
+    def right_temperature_changed(self):
+        temperature = self.slider_2.value()
+        self.temp_2_output.setValue(temperature)
+        self.set_body_color(self.body_2, temperature)
 
     def show_about_window(self):
         self.about_window.show()
