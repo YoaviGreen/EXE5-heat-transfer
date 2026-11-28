@@ -1,9 +1,11 @@
 from PySide6.QtWidgets import QApplication, QWidget, QLabel, QSlider, QDoubleSpinBox, QPushButton
 from PySide6.QtCore import Qt
+from About import AboutWindow
 
 
 class HeatTransfer(QWidget):
     def __init__(self):
+        self.about_window = AboutWindow()
         super().__init__()
         self.setupUI()
 
@@ -120,6 +122,11 @@ class HeatTransfer(QWidget):
 
         self.about_button = QPushButton('About', self)
         self.about_button.setGeometry(455, 240, 115, 40)
+
+        self.about_button.clicked.connect(self.show_about_window)
+
+    def show_about_window(self):
+        self.about_window.show()
 
 
 if __name__ == '__main__':

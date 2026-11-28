@@ -68,3 +68,49 @@ QPushButton#start_button:hover {
 QPushButton#start_button:checked {
     background-color: #c0392b;
 }
+
+/* ----- About window ----- */
+#about_window {
+    background-color: #16171d;
+}
+
+#about_title,
+#about_course,
+#about_name,
+#about_email,
+#about_link {
+    background-color: transparent;
+}
+
+#about_title {
+    font-size: 22px;
+    font-weight: bold;
+    color: #f39c12;
+}
+
+#about_course {
+    font-size: 13px;
+    color: #95a5a6;
+}
+
+#about_name {
+    font-size: 26px;
+    font-weight: bold;
+    color: white;
+}
+
+#about_email {
+    font-size: 16px;
+    color: #bdc3c7;
+}
+
+#about_link {
+    font-size: 16px;
+}
+
+#about_picture {
+    border: 3px solid #f39c12;
+    border-radius: 10px;
+    padding: 5px;
+    background-color: #1e1f26;
+}
