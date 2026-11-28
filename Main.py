@@ -16,6 +16,12 @@ class HeatTransfer(QWidget):
         self.physical_body_1 = Body(1, 1, 0)
         self.physical_body_2 = Body(1, 1, 0)
 
+        # add other needed variables
+        self.current_time = 0
+        self.history_time = []
+        self.history_temp_1body = []
+        self.history_temp_2body = []
+
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.timer_method)
 
@@ -156,6 +162,16 @@ class HeatTransfer(QWidget):
         if self.start_button.isChecked():
             self.physical_body_1 = Body(self.mass_1_input.value(), self.c_1_input.value(), self.temp_1_output.value())
             self.physical_body_2 = Body(self.mass_2_input.value(), self.c_2_input.value(), self.temp_2_output.value())
+
+            self.current_time = 0
+            self.history_time = []
+            self.history_temp_1body = []
+            self.history_temp_2body = []
+
+            self.history_time.append(0)
+            self.history_temp_1body.append(self.physical_body_1.temperature)
+            self.history_temp_2body.append(self.physical_body_2.temperature)
+
             self.set_inputs_enabled(False)
             interval_ms = int(self.dt_input.value() * 1000)
             self.timer.start(interval_ms)
@@ -181,6 +197,11 @@ class HeatTransfer(QWidget):
         # add heat to the bodies using their heat_add method and get the new T1 and T2
         new_t1 = self.physical_body_1.heat_add(dq1)
         new_t2 = self.physical_body_2.heat_add(dq2)
+
+        self.current_time += dt
+        self.history_time.append(self.current_time)
+        self.history_temp_1body.append(new_t1)
+        self.history_temp_2body.append(new_t2)
 
         # UI update of both the values (slider and number) and colors
         self.slider_1.setValue(int(new_t1))
