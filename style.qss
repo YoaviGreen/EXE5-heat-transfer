@@ -19,6 +19,12 @@ QDoubleSpinBox:focus {
     border: 1px solid #f39c12;
 }
 
+QDoubleSpinBox:disabled {
+    background-color: #232530;
+    color: #7f8c8d;
+    border: 1px solid #353846;
+}
+
 /* ----- output fields (read only, light gray) ----- */
 QDoubleSpinBox#output {
     background-color: #d5d8dc;

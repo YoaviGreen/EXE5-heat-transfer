@@ -142,16 +142,28 @@ class HeatTransfer(QWidget):
         self.left_temperature_changed()
         self.right_temperature_changed()
 
+    def set_inputs_enabled(self, enabled):
+        self.slider_1.setEnabled(enabled)
+        self.slider_2.setEnabled(enabled)
+        self.mass_1_input.setEnabled(enabled)
+        self.c_1_input.setEnabled(enabled)
+        self.mass_2_input.setEnabled(enabled)
+        self.c_2_input.setEnabled(enabled)
+        self.sigma_input.setEnabled(enabled)
+        self.dt_input.setEnabled(enabled)
+
     def start_stop_button_method(self):
         if self.start_button.isChecked():
             self.physical_body_1 = Body(self.mass_1_input.value(), self.c_1_input.value(), self.temp_1_output.value())
             self.physical_body_2 = Body(self.mass_2_input.value(), self.c_2_input.value(), self.temp_2_output.value())
+            self.set_inputs_enabled(False)
             interval_ms = int(self.dt_input.value() * 1000)
             self.timer.start(interval_ms)
             self.start_button.setText('Stop')
         else:
             self.timer.stop()
             self.start_button.setText('Start')
+            self.set_inputs_enabled(True)
 
     def timer_method(self):
         # physics steps to calculate the new Q1 and Q2
