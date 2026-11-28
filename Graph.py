@@ -1,5 +1,7 @@
 # Graph.py - graph window: plot the temperatures and export the data
 from PySide6.QtWidgets import QApplication, QWidget, QLabel, QComboBox, QPushButton
+from PySide6.QtCore import QUrl
+from PySide6.QtGui import QDesktopServices
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg, NavigationToolbar2QT
 from matplotlib.figure import Figure
 
@@ -33,6 +35,7 @@ class GraphWindow(QWidget):
 
         self.export_button = QPushButton('Export to Excel', self)
         self.export_button.setGeometry(640, 20, 160, 35)
+        self.export_button.clicked.connect(self.export_to_csv)
 
         self.figure = Figure(dpi=110)
         self.ax = self.figure.add_subplot(1, 1, 1)
@@ -74,6 +77,22 @@ class GraphWindow(QWidget):
         self.ax.clear()
         self.setup_axes()
         self.canvas.draw()
+
+    def export_to_csv(self):
+        if self.main_window is None or len(self.main_window.history_time) == 0:
+            return
+
+        file_name = 'experiment_data.csv'
+
+        with open(file_name, 'w') as f:
+            f.write('Time [s],Temperature 1 [C],Temperature 2 [C]\n')
+            for i in range(len(self.main_window.history_time)):
+                t = self.main_window.history_time[i]
+                t1 = self.main_window.history_temp_1body[i]
+                t2 = self.main_window.history_temp_2body[i]
+                f.write(f'{t:.3f},{t1:.3f},{t2:.3f}\n')
+
+        QDesktopServices.openUrl(QUrl.fromLocalFile(file_name))
 
 
 if __name__ == '__main__':
