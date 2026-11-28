@@ -8,7 +8,7 @@ class GraphWindow(QWidget):
 
     def __init__(self, main_window=None):
         super().__init__()
-        self.main_window = main_window    # remember who the main window is
+        self.main_window = main_window
         self.initUI()
 
     def initUI(self):
@@ -25,20 +25,18 @@ class GraphWindow(QWidget):
 
         self.plot_button = QPushButton('Plot', self)
         self.plot_button.setGeometry(235, 20, 120, 35)
+        self.plot_button.clicked.connect(self.plot_graph)
 
         self.clear_button = QPushButton('Clear', self)
         self.clear_button.setGeometry(365, 20, 120, 35)
+        self.clear_button.clicked.connect(self.clear_graph)
 
         self.export_button = QPushButton('Export to Excel', self)
         self.export_button.setGeometry(640, 20, 160, 35)
 
         self.figure = Figure(dpi=110)
         self.ax = self.figure.add_subplot(1, 1, 1)
-        self.ax.set_title('Temperature vs. Time', fontsize=16, color=(0.2, 0.2, 0.2))
-        self.ax.set_xlabel('Time [s]', fontsize=13)
-        self.ax.set_ylabel('Temperature [°C]', fontsize=13)
-        self.ax.spines['top'].set_visible(False)
-        self.ax.spines['right'].set_visible(False)
+        self.setup_axes()
         self.figure.tight_layout()
 
         self.canvas = FigureCanvasQTAgg(self.figure)
@@ -48,6 +46,34 @@ class GraphWindow(QWidget):
         self.toolbar = NavigationToolbar2QT(self.canvas, self)
         self.toolbar.setGeometry(20, 70, 780, 40)
         self.toolbar.setObjectName('graph_toolbar')
+
+    def setup_axes(self):
+        self.ax.set_title('Temperature vs. Time', fontsize=16, color=(0.2, 0.2, 0.2))
+        self.ax.set_xlabel('Time [s]', fontsize=13)
+        self.ax.set_ylabel('Temperature [°C]', fontsize=13)
+        self.ax.spines['top'].set_visible(False)
+        self.ax.spines['right'].set_visible(False)
+
+    def plot_graph(self):
+        if self.main_window is None or len(self.main_window.history_time) == 0:
+            return
+
+        times = self.main_window.history_time
+        choice = self.body_combo.currentText()
+        if choice == 'Body 1':
+            temps = self.main_window.history_temp_1body
+        else:
+            temps = self.main_window.history_temp_2body
+
+        self.ax.plot(times, temps, linewidth=2, label=f'{choice}, start {temps[0]:.0f} °C')
+        self.ax.legend()
+        self.figure.tight_layout()
+        self.canvas.draw()
+
+    def clear_graph(self):
+        self.ax.clear()
+        self.setup_axes()
+        self.canvas.draw()
 
 
 if __name__ == '__main__':
