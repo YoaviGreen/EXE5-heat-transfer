@@ -113,6 +113,7 @@ class HeatTransfer(QWidget):
         self.start_button = QPushButton('Start', self)
         self.start_button.setGeometry(330, 170, 240, 50)
         self.start_button.setCheckable(True)
+        self.start_button.setObjectName('start_button')
 
         self.graph_button = QPushButton('Graph', self)
         self.graph_button.setGeometry(330, 240, 115, 40)
@@ -123,6 +124,8 @@ class HeatTransfer(QWidget):
 
 if __name__ == '__main__':
     app = QApplication()
+    with open('style.qss', 'r') as f:
+        app.setStyleSheet(f.read())
     window = HeatTransfer()
     window.show()
     app.exec()

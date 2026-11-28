@@ -1,0 +1,70 @@
+/* ===== style.qss - Heat Transfer Simulator ===== */
+
+/* ----- whole window ----- */
+QWidget {
+    background-color: #1e1f26;
+    color: #e6e6e6;
+    font-size: 14px;
+}
+
+/* ----- input fields ----- */
+QDoubleSpinBox {
+    background-color: #2b2d38;
+    border: 1px solid #4a4d5e;
+    border-radius: 6px;
+    padding: 4px 8px;
+}
+
+QDoubleSpinBox:focus {
+    border: 1px solid #f39c12;
+}
+
+/* ----- output fields (read only, light gray) ----- */
+QDoubleSpinBox#output {
+    background-color: #d5d8dc;
+    color: #1e1f26;
+    font-weight: bold;
+}
+
+/* hide the up/down arrows in output fields */
+QDoubleSpinBox#output::up-button,
+QDoubleSpinBox#output::down-button {
+    width: 0px;
+    border: none;
+}
+
+QDoubleSpinBox#output::up-arrow,
+QDoubleSpinBox#output::down-arrow {
+    image: none;
+}
+
+/* ----- regular buttons ----- */
+QPushButton {
+    background-color: #34495e;
+    color: white;
+    border-radius: 8px;
+    padding: 6px 12px;
+}
+
+QPushButton:hover {
+    background-color: #3f5b75;
+}
+
+QPushButton:pressed {
+    background-color: #2c3e50;
+}
+
+/* ----- start / stop toggle button ----- */
+QPushButton#start_button {
+    background-color: #27ae60;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+QPushButton#start_button:hover {
+    background-color: #2ecc71;
+}
+
+QPushButton#start_button:checked {
+    background-color: #c0392b;
+}
