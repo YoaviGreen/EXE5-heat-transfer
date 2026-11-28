@@ -1,4 +1,4 @@
-from PySide6.QtWidgets import QApplication, QWidget, QLabel, QSlider, QDoubleSpinBox
+from PySide6.QtWidgets import QApplication, QWidget, QLabel, QSlider, QDoubleSpinBox, QPushButton
 from PySide6.QtCore import Qt
 
 
@@ -54,6 +54,71 @@ class HeatTransfer(QWidget):
         self.temp_2_output.setValue(0)
         self.temp_2_output.setReadOnly(True)
         self.temp_2_output.setObjectName('output')
+
+        self.mass_1_label = QLabel('Mass 1:', self)
+        self.mass_1_label.setGeometry(40, 380, 100, 30)
+
+        self.mass_1_input = QDoubleSpinBox(self)
+        self.mass_1_input.setGeometry(140, 380, 140, 30)
+        self.mass_1_input.setRange(0.01, 1000)
+        self.mass_1_input.setValue(10)
+        self.mass_1_input.setSuffix(' kg')
+
+        self.c_1_label = QLabel('Heat cap. 1:', self)
+        self.c_1_label.setGeometry(40, 420, 100, 30)
+
+        self.c_1_input = QDoubleSpinBox(self)
+        self.c_1_input.setGeometry(140, 420, 140, 30)
+        self.c_1_input.setRange(0.01, 10000)
+        self.c_1_input.setValue(1)
+        self.c_1_input.setSuffix(' J/kg°C')
+
+        self.mass_2_label = QLabel('Mass 2:', self)
+        self.mass_2_label.setGeometry(570, 380, 90, 30)
+
+        self.mass_2_input = QDoubleSpinBox(self)
+        self.mass_2_input.setGeometry(660, 380, 140, 30)
+        self.mass_2_input.setRange(0.01, 1000)
+        self.mass_2_input.setValue(10)
+        self.mass_2_input.setSuffix(' kg')
+
+        self.c_2_label = QLabel('Heat cap. 2:', self)
+        self.c_2_label.setGeometry(570, 420, 90, 30)
+
+        self.c_2_input = QDoubleSpinBox(self)
+        self.c_2_input.setGeometry(660, 420, 140, 30)
+        self.c_2_input.setRange(0.01, 10000)
+        self.c_2_input.setValue(1)
+        self.c_2_input.setSuffix(' J/kg°C')
+
+        self.sigma_label = QLabel('Conductivity σ:', self)
+        self.sigma_label.setGeometry(300, 70, 110, 30)
+
+        self.sigma_input = QDoubleSpinBox(self)
+        self.sigma_input.setGeometry(410, 70, 190, 30)
+        self.sigma_input.setRange(0.01, 1000)
+        self.sigma_input.setValue(1)
+        self.sigma_input.setSuffix(' W/°C')
+
+        self.dt_label = QLabel('Time step Δt:', self)
+        self.dt_label.setGeometry(300, 115, 110, 30)
+
+        self.dt_input = QDoubleSpinBox(self)
+        self.dt_input.setGeometry(410, 115, 190, 30)
+        self.dt_input.setDecimals(3)
+        self.dt_input.setRange(0.001, 1)
+        self.dt_input.setValue(0.01)
+        self.dt_input.setSuffix(' s')
+
+        self.start_button = QPushButton('Start', self)
+        self.start_button.setGeometry(330, 170, 240, 50)
+        self.start_button.setCheckable(True)
+
+        self.graph_button = QPushButton('Graph', self)
+        self.graph_button.setGeometry(330, 240, 115, 40)
+
+        self.about_button = QPushButton('About', self)
+        self.about_button.setGeometry(455, 240, 115, 40)
 
 
 if __name__ == '__main__':
