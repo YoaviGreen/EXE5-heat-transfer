@@ -154,7 +154,30 @@ class HeatTransfer(QWidget):
             self.start_button.setText('Start')
 
     def timer_method(self):
-        print(self.physical_body_1.temperature, self.physical_body_2.temperature)
+        # physics steps to calculate the new Q1 and Q2
+        sigma = self.sigma_input.value()
+        dt = self.dt_input.value()
+        t1 = self.physical_body_1.temperature
+        t2 = self.physical_body_2.temperature
+
+        i1 = sigma * (t2 - t1)
+        i2 = sigma * (t1 - t2)
+
+        dq1 = i1 * dt
+        dq2 = i2 * dt
+
+        # add heat to the bodies using their heat_add method and get the new T1 and T2
+        new_t1 = self.physical_body_1.heat_add(dq1)
+        new_t2 = self.physical_body_2.heat_add(dq2)
+
+        # UI update of both the values (slider and number) and colors
+        self.slider_1.setValue(int(new_t1))
+        self.temp_1_output.setValue(new_t1)
+        self.set_body_color(self.body_1, new_t1)
+
+        self.slider_2.setValue(int(new_t2))
+        self.temp_2_output.setValue(new_t2)
+        self.set_body_color(self.body_2, new_t2)
 
     def set_body_color(self, body, temperature):
         red = int(temperature / 200 * 255)
