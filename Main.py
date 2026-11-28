@@ -1,5 +1,6 @@
 from PySide6.QtWidgets import QApplication, QWidget, QLabel, QSlider, QDoubleSpinBox, QPushButton
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QTimer
+from Body import Body
 from About import AboutWindow
 from Graph import GraphWindow
 
@@ -10,6 +11,14 @@ class HeatTransfer(QWidget):
         # add other window variables here
         self.about_window = AboutWindow()
         self.graph_window = GraphWindow(self)
+
+        # initialize the timer and placeholder bodies
+        self.physical_body_1 = Body(1, 1, 0)
+        self.physical_body_2 = Body(1, 1, 0)
+
+        self.timer = QTimer(self)
+        self.timer.timeout.connect(self.timer_method)
+
         self.setupUI()
 
     def setupUI(self):
@@ -111,6 +120,7 @@ class HeatTransfer(QWidget):
         self.dt_input = QDoubleSpinBox(self)
         self.dt_input.setGeometry(410, 115, 190, 30)
         self.dt_input.setDecimals(3)
+        self.dt_input.setSingleStep(0.01)
         self.dt_input.setRange(0.001, 1)
         self.dt_input.setValue(0.01)
         self.dt_input.setSuffix(' s')
@@ -119,6 +129,7 @@ class HeatTransfer(QWidget):
         self.start_button.setGeometry(330, 170, 240, 50)
         self.start_button.setCheckable(True)
         self.start_button.setObjectName('start_button')
+        self.start_button.clicked.connect(self.start_stop_button_method)
 
         self.graph_button = QPushButton('Graph', self)
         self.graph_button.setGeometry(330, 240, 115, 40)
@@ -130,6 +141,20 @@ class HeatTransfer(QWidget):
 
         self.left_temperature_changed()
         self.right_temperature_changed()
+
+    def start_stop_button_method(self):
+        if self.start_button.isChecked():
+            self.physical_body_1 = Body(self.mass_1_input.value(), self.c_1_input.value(), self.temp_1_output.value())
+            self.physical_body_2 = Body(self.mass_2_input.value(), self.c_2_input.value(), self.temp_2_output.value())
+            interval_ms = int(self.dt_input.value() * 1000)
+            self.timer.start(interval_ms)
+            self.start_button.setText('Stop')
+        else:
+            self.timer.stop()
+            self.start_button.setText('Start')
+
+    def timer_method(self):
+        print(self.physical_body_1.temperature, self.physical_body_2.temperature)
 
     def set_body_color(self, body, temperature):
         red = int(temperature / 200 * 255)
@@ -154,6 +179,7 @@ class HeatTransfer(QWidget):
     def closeEvent(self, event):
         self.graph_window.close()
         self.about_window.close()
+        self.timer.stop()
 
 
 if __name__ == '__main__':
