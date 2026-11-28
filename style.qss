@@ -114,3 +114,27 @@ QPushButton#start_button:checked {
     padding: 5px;
     background-color: #1e1f26;
 }
+
+/* ----- Graph window ----- */
+QComboBox {
+    background-color: #2b2d38;
+    border: 1px solid #4a4d5e;
+    border-radius: 6px;
+    padding: 4px 8px;
+}
+
+QComboBox:hover {
+    border: 1px solid #f39c12;
+}
+
+#graph_toolbar,
+#graph_toolbar QWidget {
+    background-color: #d5d8dc;
+    color: #1e1f26;
+    border: none;
+}
+
+#graph_toolbar QToolButton:hover {
+    background-color: #f39c12;
+    border-radius: 4px;
+}

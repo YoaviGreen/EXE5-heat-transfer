@@ -1,12 +1,15 @@
 from PySide6.QtWidgets import QApplication, QWidget, QLabel, QSlider, QDoubleSpinBox, QPushButton
 from PySide6.QtCore import Qt
 from About import AboutWindow
+from Graph import GraphWindow
 
 
 class HeatTransfer(QWidget):
     def __init__(self):
-        self.about_window = AboutWindow()
         super().__init__()
+        # add other window variables here
+        self.about_window = AboutWindow()
+        self.graph_window = GraphWindow(self)
         self.setupUI()
 
     def setupUI(self):
@@ -119,14 +122,21 @@ class HeatTransfer(QWidget):
 
         self.graph_button = QPushButton('Graph', self)
         self.graph_button.setGeometry(330, 240, 115, 40)
+        self.graph_button.clicked.connect(self.show_graph_window)
 
         self.about_button = QPushButton('About', self)
         self.about_button.setGeometry(455, 240, 115, 40)
-
         self.about_button.clicked.connect(self.show_about_window)
 
     def show_about_window(self):
         self.about_window.show()
+
+    def show_graph_window(self):
+        self.graph_window.show()
+
+    def closeEvent(self, event):
+        self.graph_window.close()
+        self.about_window.close()
 
 
 if __name__ == '__main__':
