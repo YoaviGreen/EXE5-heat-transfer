@@ -15,7 +15,7 @@ class GraphWindow(QWidget):
 
     def initUI(self):
         self.setWindowTitle('Graphs - Heat Transfer Simulator')
-        self.setGeometry(300, 120, 820, 620)
+        self.setGeometry(300, 120, 820, 645)
 
         self.body_label = QLabel('Body:', self)
         self.body_label.setGeometry(20, 20, 50, 35)
@@ -37,6 +37,10 @@ class GraphWindow(QWidget):
         self.export_button.setGeometry(640, 20, 160, 35)
         self.export_button.clicked.connect(self.export_to_csv)
 
+        self.status_label = QLabel('', self)
+        self.status_label.setGeometry(20, 60, 780, 25)
+        self.status_label.setObjectName('status_label')
+
         self.figure = Figure(dpi=110)
         self.ax = self.figure.add_subplot(1, 1, 1)
         self.setup_axes()
@@ -44,10 +48,10 @@ class GraphWindow(QWidget):
 
         self.canvas = FigureCanvasQTAgg(self.figure)
         self.canvas.setParent(self)
-        self.canvas.setGeometry(20, 120, 780, 480)
+        self.canvas.setGeometry(20, 145, 780, 480)
 
         self.toolbar = NavigationToolbar2QT(self.canvas, self)
-        self.toolbar.setGeometry(20, 70, 780, 40)
+        self.toolbar.setGeometry(20, 95, 780, 40)
         self.toolbar.setObjectName('graph_toolbar')
 
     def setup_axes(self):
@@ -57,10 +61,16 @@ class GraphWindow(QWidget):
         self.ax.spines['top'].set_visible(False)
         self.ax.spines['right'].set_visible(False)
 
+    def set_status(self, message, color='#f39c12'):
+        self.status_label.setText(message)
+        self.status_label.setStyleSheet(f'color: {color};')
+
     def plot_graph(self):
         if self.main_window is None or len(self.main_window.history_time) == 0:
+            self.set_status('Run a simulation first.')
             return
 
+        self.set_status('')
         times = self.main_window.history_time
         choice = self.body_combo.currentText()
         if choice == 'Body 1':
@@ -74,24 +84,31 @@ class GraphWindow(QWidget):
         self.canvas.draw()
 
     def clear_graph(self):
+        self.set_status('')
         self.ax.clear()
         self.setup_axes()
         self.canvas.draw()
 
     def export_to_csv(self):
         if self.main_window is None or len(self.main_window.history_time) == 0:
+            self.set_status('Run a simulation first.')
             return
 
         file_name = 'experiment_data.csv'
 
-        with open(file_name, 'w') as f:
-            f.write('Time [s],Temperature 1 [C],Temperature 2 [C]\n')
-            for i in range(len(self.main_window.history_time)):
-                t = self.main_window.history_time[i]
-                t1 = self.main_window.history_temp_1body[i]
-                t2 = self.main_window.history_temp_2body[i]
-                f.write(f'{t:.3f},{t1:.3f},{t2:.3f}\n')
+        try:
+            with open(file_name, 'w') as f:
+                f.write('Time [s],Temperature 1 [C],Temperature 2 [C]\n')
+                for i in range(len(self.main_window.history_time)):
+                    t = self.main_window.history_time[i]
+                    t1 = self.main_window.history_temp_1body[i]
+                    t2 = self.main_window.history_temp_2body[i]
+                    f.write(f'{t:.3f},{t1:.3f},{t2:.3f}\n')
+        except PermissionError:
+            self.set_status('Close the file in Excel and try again.')
+            return
 
+        self.set_status(f'Exported {len(self.main_window.history_time)} rows to {file_name}', '#2ecc71')
         QDesktopServices.openUrl(QUrl.fromLocalFile(file_name))
 
 
