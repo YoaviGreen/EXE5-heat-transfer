@@ -175,11 +175,11 @@ class HeatTransfer(QWidget):
         self.start_button.clicked.connect(self.start_stop_button_method)
 
         self.graph_button = QPushButton('Graph', self)
-        self.graph_button.setGeometry(330, 240, 115, 40)
+        self.graph_button.setGeometry(315, 240, 82, 40)
         self.graph_button.clicked.connect(self.show_graph_window)
 
         self.about_button = QPushButton('About', self)
-        self.about_button.setGeometry(455, 240, 115, 40)
+        self.about_button.setGeometry(503, 240, 82, 40)
         self.about_button.clicked.connect(self.show_about_window)
 
         self.status_label = QLabel('', self)
@@ -188,8 +188,31 @@ class HeatTransfer(QWidget):
         self.status_label.setWordWrap(True)
         self.status_label.setObjectName('status_label')
 
+        self.reset_button = QPushButton('Reset', self)
+        self.reset_button.setGeometry(409, 240, 82, 40)
+        self.reset_button.clicked.connect(self.reset_inputs)
+
         self.left_temperature_changed()
         self.right_temperature_changed()
+
+    def reset_inputs(self):
+        self.slider_1.setValue(200)
+        self.slider_2.setValue(0)
+        self.left_temperature_changed()
+        self.right_temperature_changed()
+
+        self.mass_1_input.setValue(10)
+        self.mass_2_input.setValue(10)
+
+        self.material_1_combo.setCurrentText('Custom')
+        self.material_2_combo.setCurrentText('Custom')
+        self.c_1_input.setValue(1)
+        self.c_2_input.setValue(1)
+
+        self.sigma_input.setValue(1)
+        self.dt_input.setValue(0.01)
+
+        self.set_status('')
 
     def material_1_changed(self, material):
         heat_capacity = self.materials[material]
@@ -226,6 +249,7 @@ class HeatTransfer(QWidget):
         self.material_2_combo.setEnabled(enabled)
         self.sigma_input.setEnabled(enabled)
         self.dt_input.setEnabled(enabled)
+        self.reset_button.setEnabled(enabled)
 
     def start_stop_button_method(self):
         if self.start_button.isChecked():

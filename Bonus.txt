@@ -6,7 +6,10 @@ Bonuses added to Heat Transfer Simulator:
 2. Material presets selector:
    Added a material dropdown (Custom, Water, Aluminum, Iron, Copper) for each body using a dictionary of real specific heat capacities (J/kg°C). Selecting a material fills the heat capacity field automatically, and manually editing the field resets the selector back to Custom.
 
-3. Additional robustness & UX improvements:
+3. Reset button:
+   Restores all simulation inputs and sliders to their default values and clears the status message in one click, without clearing the graph or experiment history (locked while running).
+
+4. Additional robustness & UX improvements:
    - Numerical stability guard (k = sigma * dt * (1/(m1*c1) + 1/(m2*c2)) <= 1) preventing simulation divergence on extreme inputs.
    - Input and slider locking while the simulation is running.
    - Graceful PermissionError handling when exporting to CSV while the file is open in Excel, plus colored status feedback.

@@ -11,6 +11,7 @@ An interactive PySide6 desktop simulator demonstrating conductive heat transfer 
 - **Stability & input protection:** Automatically checks numerical stability ($k \le 1$) before starting, locks controls while running, and handles locked CSV files (`PermissionError`) without crashing.
 - **Automatic equilibrium stop:** Stops automatically once the temperature difference drops below $0.0005\ ^\circ\text{C}$.
 - **Graphs & Excel export:** Plot and compare multiple runs in an interactive Matplotlib window and export experiment data to `experiment_data.csv` with automatic opening in Excel.
+- **One-click reset:** Restores all inputs, sliders, and material presets to default values without clearing existing graphs or recorded history.
 
 > **Tip:** The simulation runs in real time. When using real materials with high heat capacity (such as Water, $c = 4186\ \text{J/kg}^\circ\text{C}$), use a high conductivity $\sigma$ (e.g., $1000$–$5000\ \text{W/}^\circ\text{C}$) to observe temperature changes quickly.
 

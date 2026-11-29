@@ -67,6 +67,11 @@ QPushButton:pressed {
     background-color: #2c3e50;
 }
 
+QPushButton:disabled {
+    background-color: #232530;
+    color: #7f8c8d;
+}
+
 /* ----- start / stop toggle button ----- */
 QPushButton#start_button {
     background-color: #27ae60;
