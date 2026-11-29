@@ -5,15 +5,15 @@ An interactive PySide6 desktop simulator demonstrating conductive heat transfer 
 ![Main window](screenshot.png)
 
 ## Features
-- **Real-time physical simulation:** Adjust initial temperatures ($0$–$200\ ^\circ\text{C}$), masses, heat capacities, thermal conductivity ($\sigma$), and time step ($\Delta t$).
-- **Dynamic visual feedback:** Body colors update continuously across the full red spectrum (black at $0\ ^\circ\text{C}$ to full red at $200\ ^\circ\text{C}$), alongside 3-decimal temperature readouts.
+- **Real-time physical simulation:** Adjust initial temperatures (0–200 °C), masses, heat capacities, thermal conductivity (σ), and time step (Δt).
+- **Dynamic visual feedback:** Body colors update continuously across the full red spectrum (black at 0 °C to full red at 200 °C), alongside 3-decimal temperature readouts.
 - **Material presets:** Choose real-world materials (Water, Aluminum, Iron, Copper) to auto-fill heat capacity, or edit manually (resets to `Custom`).
 - **Stability & input protection:** Automatically checks numerical stability ($k \le 1$) before starting, locks controls while running, and handles locked CSV files (`PermissionError`) without crashing.
-- **Automatic equilibrium stop:** Stops automatically once the temperature difference drops below $0.0005\ ^\circ\text{C}$.
+- **Automatic equilibrium stop:** Stops automatically once the temperature difference drops below 0.0005 °C.
 - **Graphs & Excel export:** Plot and compare multiple runs in an interactive Matplotlib window and export experiment data to `experiment_data.csv` with automatic opening in Excel.
 - **One-click reset:** Restores all inputs, sliders, and material presets to default values without clearing existing graphs or recorded history.
 
-> **Tip:** The simulation runs in real time. When using real materials with high heat capacity (such as Water, $c = 4186\ \text{J/kg}^\circ\text{C}$), use a high conductivity $\sigma$ (e.g., $1000$–$5000\ \text{W/}^\circ\text{C}$) to observe temperature changes quickly.
+> **Tip:** The simulation runs in real time. When using real materials with high heat capacity (such as Water, c = 4186 J/kg°C), use a high conductivity σ (e.g., 1000–5000 W/°C) to observe temperature changes quickly.
 
 ## How to Run
 ```bash
