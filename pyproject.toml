@@ -1,7 +1,7 @@
 [project]
 name = "exe5-heat-transfer"
 version = "0.1.0"
-description = "Add your description here"
+description = "PySide6 simulator of heat transfer between two bodies - Practical Programming course"
 readme = "README.md"
 authors = [
     { name = "Yoav Grunstein", email = "Yoav10g@gmail.com" }

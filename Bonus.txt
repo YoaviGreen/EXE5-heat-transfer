@@ -1,0 +1,12 @@
+Bonuses added to Heat Transfer Simulator:
+
+1. Automatic stop at thermal equilibrium:
+   The simulation automatically stops when the temperature difference between the two bodies drops below 0.0005 °C, unlocks all controls, and displays a green equilibrium status message.
+
+2. Material presets selector:
+   Added a material dropdown (Custom, Water, Aluminum, Iron, Copper) for each body using a dictionary of real specific heat capacities (J/kg°C). Selecting a material fills the heat capacity field automatically, and manually editing the field resets the selector back to Custom.
+
+3. Additional robustness & UX improvements:
+   - Numerical stability guard (k = sigma * dt * (1/(m1*c1) + 1/(m2*c2)) <= 1) preventing simulation divergence on extreme inputs.
+   - Input and slider locking while the simulation is running.
+   - Graceful PermissionError handling when exporting to CSV while the file is open in Excel, plus colored status feedback.
