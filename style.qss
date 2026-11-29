@@ -128,7 +128,7 @@ QPushButton#start_button:checked {
     background-color: #1e1f26;
 }
 
-/* ----- Graph window ----- */
+/* ----- Combo boxes (graph + materials) ----- */
 QComboBox {
     background-color: #2b2d38;
     border: 1px solid #4a4d5e;
@@ -140,6 +140,13 @@ QComboBox:hover {
     border: 1px solid #f39c12;
 }
 
+QComboBox:disabled {
+    background-color: #232530;
+    color: #7f8c8d;
+    border: 1px solid #353846;
+}
+
+/* ----- Graph toolbar ----- */
 #graph_toolbar,
 #graph_toolbar QWidget {
     background-color: #d5d8dc;

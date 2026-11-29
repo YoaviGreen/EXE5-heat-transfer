@@ -1,5 +1,5 @@
 # Main.py - main window of the heat transfer simulator
-from PySide6.QtWidgets import QApplication, QWidget, QLabel, QSlider, QDoubleSpinBox, QPushButton
+from PySide6.QtWidgets import QApplication, QWidget, QLabel, QSlider, QDoubleSpinBox, QPushButton, QComboBox
 from PySide6.QtCore import Qt, QTimer
 from Body import Body
 from About import AboutWindow
@@ -23,6 +23,14 @@ class HeatTransfer(QWidget):
         self.history_temp_1body = []
         self.history_temp_2body = []
 
+        self.materials = {
+            'Custom': None,
+            'Water': 4186,
+            'Aluminum': 900,
+            'Iron': 450,
+            'Copper': 385,
+        }
+
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.timer_method)
 
@@ -30,7 +38,7 @@ class HeatTransfer(QWidget):
 
     def setupUI(self):
         self.setWindowTitle('Heat Transfer Simulator')
-        self.setGeometry(200, 100, 900, 520)
+        self.setGeometry(200, 100, 900, 530)
 
         self.slider_1_label = QLabel('Set T1', self)
         self.slider_1_label.setGeometry(20, 25, 70, 25)
@@ -47,10 +55,10 @@ class HeatTransfer(QWidget):
         self.body_1.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.temp_1_label = QLabel('T1:', self)
-        self.temp_1_label.setGeometry(100, 335, 40, 30)
+        self.temp_1_label.setGeometry(15, 335, 85, 30)
 
         self.temp_1_output = QDoubleSpinBox(self)
-        self.temp_1_output.setGeometry(140, 335, 140, 30)
+        self.temp_1_output.setGeometry(100, 335, 180, 30)
         self.temp_1_output.setRange(0, 200)
         self.temp_1_output.setDecimals(3)
         self.temp_1_output.setSuffix(' °C')
@@ -73,10 +81,10 @@ class HeatTransfer(QWidget):
         self.slider_2.valueChanged.connect(self.right_temperature_changed)
 
         self.temp_2_label = QLabel('T2:', self)
-        self.temp_2_label.setGeometry(620, 335, 40, 30)
+        self.temp_2_label.setGeometry(535, 335, 85, 30)
 
         self.temp_2_output = QDoubleSpinBox(self)
-        self.temp_2_output.setGeometry(660, 335, 140, 30)
+        self.temp_2_output.setGeometry(620, 335, 180, 30)
         self.temp_2_output.setRange(0, 200)
         self.temp_2_output.setDecimals(3)
         self.temp_2_output.setSuffix(' °C')
@@ -85,47 +93,67 @@ class HeatTransfer(QWidget):
         self.temp_2_output.setObjectName('output')
 
         self.mass_1_label = QLabel('Mass 1:', self)
-        self.mass_1_label.setGeometry(40, 380, 100, 30)
+        self.mass_1_label.setGeometry(15, 380, 85, 30)
 
         self.mass_1_input = QDoubleSpinBox(self)
-        self.mass_1_input.setGeometry(140, 380, 140, 30)
+        self.mass_1_input.setGeometry(100, 380, 180, 30)
         self.mass_1_input.setRange(0.01, 1000)
         self.mass_1_input.setValue(10)
         self.mass_1_input.setSuffix(' kg')
 
         self.c_1_label = QLabel('Heat cap. 1:', self)
-        self.c_1_label.setGeometry(40, 420, 100, 30)
+        self.c_1_label.setGeometry(15, 420, 85, 30)
 
         self.c_1_input = QDoubleSpinBox(self)
-        self.c_1_input.setGeometry(140, 420, 140, 30)
+        self.c_1_input.setGeometry(100, 420, 180, 30)
         self.c_1_input.setRange(0.01, 10000)
         self.c_1_input.setValue(1)
         self.c_1_input.setSuffix(' J/kg°C')
+        self.c_1_input.editingFinished.connect(self.c_1_edited)
+
+        self.material_1_label = QLabel('Material 1:', self)
+        self.material_1_label.setGeometry(15, 460, 85, 30)
+
+        self.material_1_combo = QComboBox(self)
+        self.material_1_combo.setGeometry(100, 460, 180, 30)
+        for material in self.materials:
+            self.material_1_combo.addItem(material)
+        self.material_1_combo.currentTextChanged.connect(self.material_1_changed)
 
         self.mass_2_label = QLabel('Mass 2:', self)
-        self.mass_2_label.setGeometry(570, 380, 90, 30)
+        self.mass_2_label.setGeometry(535, 380, 85, 30)
 
         self.mass_2_input = QDoubleSpinBox(self)
-        self.mass_2_input.setGeometry(660, 380, 140, 30)
+        self.mass_2_input.setGeometry(620, 380, 180, 30)
         self.mass_2_input.setRange(0.01, 1000)
         self.mass_2_input.setValue(10)
         self.mass_2_input.setSuffix(' kg')
 
         self.c_2_label = QLabel('Heat cap. 2:', self)
-        self.c_2_label.setGeometry(570, 420, 90, 30)
+        self.c_2_label.setGeometry(535, 420, 85, 30)
 
         self.c_2_input = QDoubleSpinBox(self)
-        self.c_2_input.setGeometry(660, 420, 140, 30)
+        self.c_2_input.setGeometry(620, 420, 180, 30)
         self.c_2_input.setRange(0.01, 10000)
         self.c_2_input.setValue(1)
         self.c_2_input.setSuffix(' J/kg°C')
+        self.c_2_input.editingFinished.connect(self.c_2_edited)
+
+        self.material_2_label = QLabel('Material 2:', self)
+        self.material_2_label.setGeometry(535, 460, 85, 30)
+
+        self.material_2_combo = QComboBox(self)
+        self.material_2_combo.setGeometry(620, 460, 180, 30)
+        for material in self.materials:
+            self.material_2_combo.addItem(material)
+        self.material_2_combo.currentTextChanged.connect(self.material_2_changed)
 
         self.sigma_label = QLabel('Conductivity σ:', self)
         self.sigma_label.setGeometry(300, 70, 110, 30)
 
         self.sigma_input = QDoubleSpinBox(self)
         self.sigma_input.setGeometry(410, 70, 190, 30)
-        self.sigma_input.setRange(0.01, 1000)
+        self.sigma_input.setRange(0.01, 10000)
         self.sigma_input.setValue(1)
         self.sigma_input.setSuffix(' W/°C')
 
@@ -155,13 +183,33 @@ class HeatTransfer(QWidget):
         self.about_button.clicked.connect(self.show_about_window)
 
         self.status_label = QLabel('', self)
-        self.status_label.setGeometry(295, 295, 310, 65)
+        self.status_label.setGeometry(300, 290, 300, 40)
         self.status_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.status_label.setWordWrap(True)
         self.status_label.setObjectName('status_label')
 
         self.left_temperature_changed()
         self.right_temperature_changed()
+
+    def material_1_changed(self, material):
+        heat_capacity = self.materials[material]
+        if heat_capacity is not None:
+            self.c_1_input.setValue(heat_capacity)
+
+    def material_2_changed(self, material):
+        heat_capacity = self.materials[material]
+        if heat_capacity is not None:
+            self.c_2_input.setValue(heat_capacity)
+
+    def c_1_edited(self):
+        current_material = self.material_1_combo.currentText()
+        if current_material != 'Custom' and self.materials[current_material] != self.c_1_input.value():
+            self.material_1_combo.setCurrentText('Custom')
+
+    def c_2_edited(self):
+        current_material = self.material_2_combo.currentText()
+        if current_material != 'Custom' and self.materials[current_material] != self.c_2_input.value():
+            self.material_2_combo.setCurrentText('Custom')
 
     def set_status(self, message, color='#f39c12'):
         self.status_label.setText(message)
@@ -172,8 +220,10 @@ class HeatTransfer(QWidget):
         self.slider_2.setEnabled(enabled)
         self.mass_1_input.setEnabled(enabled)
         self.c_1_input.setEnabled(enabled)
+        self.material_1_combo.setEnabled(enabled)
         self.mass_2_input.setEnabled(enabled)
         self.c_2_input.setEnabled(enabled)
+        self.material_2_combo.setEnabled(enabled)
         self.sigma_input.setEnabled(enabled)
         self.dt_input.setEnabled(enabled)
 
