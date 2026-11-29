@@ -1,3 +1,5 @@
+# Body.py - a physical body that can receive or give heat
+
 class Body:
     def __init__(self, mass, heat_capacity, temperature):
         if mass > 0:
@@ -22,6 +24,7 @@ class Body:
         delta_t = heat / (self.mass * self.heat_capacity)
         self.temperature += delta_t
         return self.temperature
+
 
 if __name__ == '__main__':
     body = Body(100, 0.15, 200)

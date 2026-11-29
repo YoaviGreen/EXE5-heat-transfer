@@ -1,3 +1,4 @@
+# Main.py - main window of the heat transfer simulator
 from PySide6.QtWidgets import QApplication, QWidget, QLabel, QSlider, QDoubleSpinBox, QPushButton
 from PySide6.QtCore import Qt, QTimer
 from Body import Body

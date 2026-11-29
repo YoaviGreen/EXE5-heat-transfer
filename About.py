@@ -1,3 +1,4 @@
+# About.py - About window with picture and GitHub link
 from PySide6.QtWidgets import QApplication, QWidget, QLabel
 from PySide6.QtGui import QPixmap
 from PySide6.QtCore import Qt
