@@ -44,6 +44,13 @@ QDoubleSpinBox#output::down-arrow {
     image: none;
 }
 
+/* ----- status messages ----- */
+QLabel#status_label {
+    color: #f39c12;
+    font-weight: bold;
+    font-size: 13px;
+}
+
 /* ----- regular buttons ----- */
 QPushButton {
     background-color: #34495e;

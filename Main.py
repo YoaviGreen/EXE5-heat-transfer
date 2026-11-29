@@ -145,6 +145,12 @@ class HeatTransfer(QWidget):
         self.about_button.setGeometry(455, 240, 115, 40)
         self.about_button.clicked.connect(self.show_about_window)
 
+        self.status_label = QLabel('', self)
+        self.status_label.setGeometry(295, 295, 310, 65)
+        self.status_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.status_label.setWordWrap(True)
+        self.status_label.setObjectName('status_label')
+
         self.left_temperature_changed()
         self.right_temperature_changed()
 
@@ -160,8 +166,23 @@ class HeatTransfer(QWidget):
 
     def start_stop_button_method(self):
         if self.start_button.isChecked():
-            self.physical_body_1 = Body(self.mass_1_input.value(), self.c_1_input.value(), self.temp_1_output.value())
-            self.physical_body_2 = Body(self.mass_2_input.value(), self.c_2_input.value(), self.temp_2_output.value())
+            m1 = self.mass_1_input.value()
+            c1 = self.c_1_input.value()
+            m2 = self.mass_2_input.value()
+            c2 = self.c_2_input.value()
+            sigma = self.sigma_input.value()
+            dt = self.dt_input.value()
+
+            k = sigma * dt * (1 / (m1 * c1) + 1 / (m2 * c2))
+            if k > 1:
+                self.start_button.setChecked(False)
+                self.status_label.setText(f'Unstable: k = {k:.2f} > 1. Reduce Δt or σ, or increase mass / heat capacity.')
+                return
+
+            self.status_label.setText('')
+
+            self.physical_body_1 = Body(m1, c1, self.temp_1_output.value())
+            self.physical_body_2 = Body(m2, c2, self.temp_2_output.value())
 
             self.current_time = 0
             self.history_time = []
@@ -173,7 +194,7 @@ class HeatTransfer(QWidget):
             self.history_temp_2body.append(self.physical_body_2.temperature)
 
             self.set_inputs_enabled(False)
-            interval_ms = int(self.dt_input.value() * 1000)
+            interval_ms = int(dt * 1000)
             self.timer.start(interval_ms)
             self.start_button.setText('Stop')
         else:
