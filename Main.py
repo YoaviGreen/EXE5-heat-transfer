@@ -163,6 +163,10 @@ class HeatTransfer(QWidget):
         self.left_temperature_changed()
         self.right_temperature_changed()
 
+    def set_status(self, message, color='#f39c12'):
+        self.status_label.setText(message)
+        self.status_label.setStyleSheet(f'color: {color};')
+
     def set_inputs_enabled(self, enabled):
         self.slider_1.setEnabled(enabled)
         self.slider_2.setEnabled(enabled)
@@ -185,10 +189,10 @@ class HeatTransfer(QWidget):
             k = sigma * dt * (1 / (m1 * c1) + 1 / (m2 * c2))
             if k > 1:
                 self.start_button.setChecked(False)
-                self.status_label.setText(f'Unstable: k = {k:.2f} > 1. Reduce Δt or σ, or increase mass / heat capacity.')
+                self.set_status(f'Unstable: k = {k:.2f} > 1. Reduce Δt or σ, or increase mass / heat capacity.')
                 return
 
-            self.status_label.setText('')
+            self.set_status('')
 
             self.physical_body_1 = Body(m1, c1, self.temp_1_output.value())
             self.physical_body_2 = Body(m2, c2, self.temp_2_output.value())
@@ -241,6 +245,11 @@ class HeatTransfer(QWidget):
         self.slider_2.setValue(int(new_t2))
         self.temp_2_output.setValue(new_t2)
         self.set_body_color(self.body_2, new_t2)
+
+        if new_t1 - new_t2 < 0.0005 and new_t2 - new_t1 < 0.0005:
+            self.start_button.setChecked(False)
+            self.start_stop_button_method()
+            self.set_status(f'Equilibrium reached at {new_t1:.2f} °C', '#2ecc71')
 
     def set_body_color(self, body, temperature):
         red = int(temperature / 200 * 255)
