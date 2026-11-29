@@ -31,6 +31,10 @@ class HeatTransfer(QWidget):
         self.setWindowTitle('Heat Transfer Simulator')
         self.setGeometry(200, 100, 900, 520)
 
+        self.slider_1_label = QLabel('Set T1', self)
+        self.slider_1_label.setGeometry(20, 25, 70, 25)
+        self.slider_1_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
         self.slider_1 = QSlider(Qt.Orientation.Vertical, self)
         self.slider_1.setGeometry(40, 60, 30, 260)
         self.slider_1.setRange(0, 200)
@@ -56,6 +60,10 @@ class HeatTransfer(QWidget):
         self.body_2 = QLabel('2', self)
         self.body_2.setGeometry(620, 60, 180, 260)
         self.body_2.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        self.slider_2_label = QLabel('Set T2', self)
+        self.slider_2_label.setGeometry(810, 25, 70, 25)
+        self.slider_2_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
 
         self.slider_2 = QSlider(Qt.Orientation.Vertical, self)
         self.slider_2.setGeometry(830, 60, 30, 260)
