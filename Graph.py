@@ -1,5 +1,5 @@
 # Graph.py - graph window: plot the temperatures and export the data
-from PySide6.QtWidgets import QApplication, QWidget, QLabel, QComboBox, QPushButton
+from PySide6.QtWidgets import QApplication, QWidget, QLabel, QComboBox, QPushButton, QFileDialog
 from PySide6.QtCore import QUrl
 from PySide6.QtGui import QDesktopServices
 from matplotlib.backends.backend_qtagg import FigureCanvasQTAgg, NavigationToolbar2QT
@@ -94,7 +94,9 @@ class GraphWindow(QWidget):
             self.set_status('Run a simulation first.')
             return
 
-        file_name = 'experiment_data.csv'
+        file_name, _ = QFileDialog.getSaveFileName(self, 'Save experiment data', 'experiment_data.csv', 'CSV files (*.csv)')
+        if file_name == '':
+            return
 
         try:
             with open(file_name, 'w') as f:
