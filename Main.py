@@ -38,7 +38,7 @@ class HeatTransfer(QWidget):
 
     def setupUI(self):
         self.setWindowTitle('Heat Transfer Simulator')
-        self.setGeometry(200, 100, 900, 530)
+        self.setGeometry(200, 100, 900, 570)
 
         self.slider_1_label = QLabel('Set T1', self)
         self.slider_1_label.setGeometry(20, 25, 70, 25)
@@ -147,6 +147,24 @@ class HeatTransfer(QWidget):
         for material in self.materials:
             self.material_2_combo.addItem(material)
         self.material_2_combo.currentTextChanged.connect(self.material_2_changed)
+
+        self.heater_1_label = QLabel('Heater 1:', self)
+        self.heater_1_label.setGeometry(15, 500, 85, 30)
+
+        self.heater_1_input = QDoubleSpinBox(self)
+        self.heater_1_input.setGeometry(100, 500, 180, 30)
+        self.heater_1_input.setRange(0, 10000)
+        self.heater_1_input.setValue(0)
+        self.heater_1_input.setSuffix(' W')
+
+        self.heater_2_label = QLabel('Heater 2:', self)
+        self.heater_2_label.setGeometry(535, 500, 85, 30)
+
+        self.heater_2_input = QDoubleSpinBox(self)
+        self.heater_2_input.setGeometry(620, 500, 180, 30)
+        self.heater_2_input.setRange(0, 10000)
+        self.heater_2_input.setValue(0)
+        self.heater_2_input.setSuffix(' W')
 
         self.sigma_label = QLabel('Conductivity σ:', self)
         self.sigma_label.setGeometry(300, 70, 110, 30)
