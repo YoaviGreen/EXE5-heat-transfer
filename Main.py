@@ -227,6 +227,8 @@ class HeatTransfer(QWidget):
         self.c_1_input.setValue(1)
         self.c_2_input.setValue(1)
 
+        self.heater_1_input.setValue(0)
+        self.heater_2_input.setValue(0)
         self.sigma_input.setValue(1)
         self.dt_input.setValue(0.01)
 
@@ -267,6 +269,8 @@ class HeatTransfer(QWidget):
         self.material_2_combo.setEnabled(enabled)
         self.sigma_input.setEnabled(enabled)
         self.dt_input.setEnabled(enabled)
+        self.heater_1_input.setEnabled(enabled)
+        self.heater_2_input.setEnabled(enabled)
         self.reset_button.setEnabled(enabled)
 
     def start_stop_button_method(self):
@@ -311,18 +315,26 @@ class HeatTransfer(QWidget):
         # physics steps to calculate the new Q1 and Q2
         sigma = self.sigma_input.value()
         dt = self.dt_input.value()
+        heater_1 = self.heater_1_input.value()
+        heater_2 = self.heater_2_input.value()
         t1 = self.physical_body_1.temperature
         t2 = self.physical_body_2.temperature
 
         i1 = sigma * (t2 - t1)
         i2 = sigma * (t1 - t2)
 
-        dq1 = i1 * dt
-        dq2 = i2 * dt
+        dq1 = (i1 + heater_1) * dt
+        dq2 = (i2 + heater_2) * dt
 
         # add heat to the bodies using their heat_add method and get the new T1 and T2
         new_t1 = self.physical_body_1.heat_add(dq1)
         new_t2 = self.physical_body_2.heat_add(dq2)
+
+        if new_t1 > 200 or new_t2 > 200:
+            self.start_button.setChecked(False)
+            self.start_stop_button_method()
+            self.set_status('Stopped: a body reached 200 °C', '#e74c3c')
+            return
 
         self.current_time += dt
         self.history_time.append(self.current_time)
@@ -338,7 +350,7 @@ class HeatTransfer(QWidget):
         self.temp_2_output.setValue(new_t2)
         self.set_body_color(self.body_2, new_t2)
 
-        if new_t1 - new_t2 < 0.0005 and new_t2 - new_t1 < 0.0005:
+        if heater_1 == 0 and heater_2 == 0 and new_t1 - new_t2 < 0.0005 and new_t2 - new_t1 < 0.0005:
             self.start_button.setChecked(False)
             self.start_stop_button_method()
             self.set_status(f'Equilibrium reached at {new_t1:.2f} °C', '#2ecc71')
