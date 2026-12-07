@@ -10,7 +10,8 @@ An interactive PySide6 desktop simulator demonstrating conductive heat transfer 
 - **Material presets:** Choose real-world materials (Water, Aluminum, Iron, Copper) to auto-fill heat capacity, or edit manually (resets to `Custom`).
 - **Stability & input protection:** Automatically checks numerical stability ($k \le 1$) before starting, locks controls while running, and handles locked CSV files (`PermissionError`) without crashing.
 - **Automatic equilibrium stop:** Stops automatically once the temperature difference drops below 0.0005 °C.
-- **Graphs & Excel export:** Plot and compare multiple runs in an interactive Matplotlib window and export experiment data to `experiment_data.csv` with automatic opening in Excel.
+- **Heaters (bonus):** Set a heating power (W) for each body. The simulation stops automatically when a body reaches 200 °C, and the equilibrium stop works only when both heaters are off.
+- **Graphs & Excel export:** Plot and compare multiple runs in an interactive Matplotlib window and export experiment data to a CSV file of your choice, which opens automatically in Excel.
 - **One-click reset:** Restores all inputs, sliders, and material presets to default values without clearing existing graphs or recorded history.
 
 > **Tip:** The simulation runs in real time. When using real materials with high heat capacity (such as Water, c = 4186 J/kg°C), use a high conductivity σ (e.g., 1000–5000 W/°C) to observe temperature changes quickly.
@@ -24,7 +25,7 @@ uv run Main.py
 ## Physics
 Each time step:
 - $I_1 = \sigma \cdot (T_2 - T_1)$, $\quad I_2 = \sigma \cdot (T_1 - T_2)$
-- $\Delta Q_1 = I_1 \cdot \Delta t$, $\quad \Delta Q_2 = I_2 \cdot \Delta t$
+- $\Delta Q_1 = (I_1 + P_1) \cdot \Delta t$, $\quad \Delta Q_2 = (I_2 + P_2) \cdot \Delta t$ (where $P$ is the heater power)
 - $\Delta T_1 = \dfrac{\Delta Q_1}{m_1 \cdot c_1}$, $\quad \Delta T_2 = \dfrac{\Delta Q_2}{m_2 \cdot c_2}$
 
 ## Project Structure
